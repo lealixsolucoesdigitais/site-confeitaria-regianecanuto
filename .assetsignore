@@ -2,3 +2,8 @@ README.md
 .gitignore
 .assetsignore
 wrangler.*
+.git
+.git/
+node_modules
+dist
+.wrangler
