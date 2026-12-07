@@ -32,5 +32,5 @@ npm run imagens -- rotulo <id> <arquivo>      # arte do rótulo de um sabor (ids
 - Sabores e descrições (Brigadeiro, Morango, Pistache, Maracujá, Amora) — confirmar com a cliente.
 - Artes dos rótulos (estampas de sorvete), fotos dos adesivos, dos momentos e da chamada (mostram potes de sorvete).
 - Objetos do mural: a lista de compras fala "sorvete"; o desenho e o ímã mostram sorvete.
-- `[preencher]`: link do WhatsApp (`src/main.js` e `pedir.html`), endereços das outras 3 lojas.
+- Lojas, WhatsApp de encomendas e Menudino vieram do Linktree dela (linktr.ee/confeitariarc). Horários: [preencher].
 - Fatos tirados da imprensa (confirmar): desde 2013, 4 lojas no ABC, Rua Nilo Peçanha, 125 (SBC), @regianecanutoconfeitaria.

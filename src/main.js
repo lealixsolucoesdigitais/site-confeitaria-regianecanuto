@@ -123,7 +123,7 @@ palco.then((p) => {
       colheres: ['/img/colher-1.webp', '/img/colher-2.webp', '/img/colher-3.webp'],
       redes: [
         { nome: 'Instagram', icone: 'instagram', href: 'https://www.instagram.com/regianecanutoconfeitaria/' },
-        { nome: 'WhatsApp', icone: 'whatsapp', href: '#pedir' }, // [preencher] link wa.me com o número da loja
+        { nome: 'WhatsApp', icone: 'whatsapp', href: 'https://wa.me/5511957142784' },
       ],
       irParaSabor: (i) => sab.vai(i),
     }));
