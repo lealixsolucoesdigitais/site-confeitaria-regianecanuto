@@ -1,6 +1,6 @@
 // ===== Configuração =====
 // Troque pelo número oficial da confeitaria (só dígitos, com DDI e DDD). Ex.: "5511999999999"
-const WHATSAPP_NUMERO = "";
+const WHATSAPP_NUMERO = "5511957142784";
 const WHATSAPP_MENSAGEM = "Olá! Vim pelo site e gostaria de fazer uma encomenda.";
 
 // Links de WhatsApp

@@ -43,7 +43,7 @@ h3 { font-size: 1.3rem; }
 p { margin: 0 0 1em; }
 
 .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
-.centro { text-align: center; margin-top: 48px; }
+.centro { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
 
 /* ---------- Botões ---------- */
 .btn {

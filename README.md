@@ -14,20 +14,20 @@ Salve as fotos em `assets/img/` com estes nomes. Enquanto um arquivo não existi
 | Arquivo | Onde aparece |
 |---|---|
 | `hero-bolo.jpg` | Topo, foto grande (vertical) |
-| `hero-brigadeiros.jpg` | Topo, foto pequena |
-| `brigadeiros.jpg`, `fatia-torta.jpg`, `pote.jpg`, `brownie.jpg`, `bolo-festa.jpg`, `doces-festa.jpg` | Cardápio |
+| `hero-bombom.jpg` | Topo, foto pequena |
+| `matilda-cake.jpg`, `bombom-morango.jpg`, `taca-morango.jpg`, `cheesecake.jpg`, `bolo-cenoura.jpg`, `bolo-festa.jpg` | Cardápio |
 | `regiane.jpg` | Nossa história (retrato vertical) |
 
 ## WhatsApp
-Em `js/main.js`, preencha `WHATSAPP_NUMERO` (ex.: `5511999999999`). Sem número, os botões levam para a seção de encomendas.
+Em `js/main.js`, `WHATSAPP_NUMERO` já está com o número do Linktree dela (5511957142784). Delivery: https://regianecanutoconfeitaria.menudino.com/
 
 ## A confirmar com a cliente
 Informações tiradas de matérias da imprensa local, confirmar antes de publicar:
 - Início em 2013, depois de 15 anos como designer de interiores
-- 4 lojas no ABC; endereço Rua Nilo Peçanha, 125 · Assunção · São Bernardo do Campo
+- 4 lojas no ABC: Assunção (Rua Nilo Peçanha, 125), Centro (R. Dr. Fláquer, 565), Terra Nova II e Santo André (Vila Curuçá); faltam os endereços completos das duas últimas
 - Instagram @regianecanutoconfeitaria
-- Produtos citados: brigadeiros gourmet, fatias de torta, potes, brownie com brigadeiro
+- Produtos do cardápio tirados dos posts do Instagram; descrições provisórias
 
-Marcados como `[preencher]` no site: preços, sabores, endereços das outras 3 lojas, horário, antecedência de encomenda, tamanho da equipe, depoimentos, WhatsApp e e-mail.
+Marcados como `[preencher]` no site: preços, horário, antecedência de encomenda, tamanho da equipe e depoimentos.
 
 Os textos de apresentação são provisórios e podem ser ajustados com a cliente.
