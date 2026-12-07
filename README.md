@@ -14,8 +14,8 @@ Salve as fotos em `assets/img/` com estes nomes. Enquanto um arquivo não existi
 | Arquivo | Onde aparece |
 |---|---|
 | `hero-bolo.jpg` | Topo, foto grande (vertical) |
-| `hero-bombom.jpg` | Topo, foto pequena |
-| `matilda-cake.jpg`, `bombom-morango.jpg`, `taca-morango.jpg`, `cheesecake.jpg`, `bolo-cenoura.jpg`, `bolo-festa.jpg` | Cardápio |
+| `hero-morango.jpg` | Topo, foto pequena |
+| `matilda-tone.jpg`, `torta-chocolate-camadas.jpg`, `bolo-frutas-vermelhas.jpg`, `torta-uva.jpg`, `torta-wafer.jpg`, `pave-uva.jpg` | Cardápio |
 | `regiane.jpg` | Nossa história (retrato vertical) |
 
 ## WhatsApp
@@ -26,7 +26,7 @@ Informações tiradas de matérias da imprensa local, confirmar antes de publica
 - Início em 2013, depois de 15 anos como designer de interiores
 - 4 lojas no ABC: Assunção (Rua Nilo Peçanha, 125), Centro (R. Dr. Fláquer, 565), Terra Nova II e Santo André (Vila Curuçá); faltam os endereços completos das duas últimas
 - Instagram @regianecanutoconfeitaria
-- Produtos do cardápio tirados dos posts do Instagram; descrições provisórias
+- Fotos dos produtos tiradas de prints do Instagram dela (recortadas para tirar o contador e o ícone de som); nomes e descrições provisórios, a não ser o Matilda Tone, que aparece na etiqueta do produto
 
 Marcados como `[preencher]` no site: preços, horário, antecedência de encomenda, tamanho da equipe e depoimentos.
 
