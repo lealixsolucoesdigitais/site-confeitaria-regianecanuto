@@ -233,6 +233,13 @@ p { margin: 0 0 1em; }
 .link-seta::after { content: " →"; transition: margin .25s; }
 .link-seta:hover::after { margin-left: 4px; }
 .link-seta--off { opacity: .35; }
+.loja { display: flex; flex-direction: column; }
+.loja__acoes { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 8px; }
+.loja__ifood {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  background: #ea1d2c; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .25s ease;
+}
+.loja__ifood:hover { transform: translateY(-2px); }
 
 /* ---------- Instagram ---------- */
 .insta { background: var(--cacau-2); color: var(--creme); padding: 80px 0 72px; }
@@ -249,6 +256,13 @@ p { margin: 0 0 1em; }
 .rodape .marca__sub { display: block; margin: 6px 0 18px; }
 .rodape h4 { color: var(--creme); font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
 .rodape a { color: var(--rose); }
+.redes { display: flex; gap: 12px; }
+.rodape .rede {
+  width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(244, 184, 174, .14); color: var(--rose); transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.rodape .rede:hover { background: var(--rose); color: var(--cacau); transform: translateY(-2px); }
+.rede svg { width: 22px; height: 22px; }
 .rodape__base { border-top: 1px solid rgba(255,255,255,.08); margin-top: 50px; padding-top: 24px; }
 
 /* ---------- WhatsApp flutuante ---------- */
