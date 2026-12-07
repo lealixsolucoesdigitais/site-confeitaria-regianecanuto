@@ -24,9 +24,9 @@
     setTimeout(() => {
       abertura.classList.add("sai");
       raiz.classList.remove("abrindo");
-      setTimeout(comecaHero, 250);
-      setTimeout(() => abertura.remove(), 1100);
-    }, 1350);
+      setTimeout(comecaHero, 350);
+      setTimeout(() => abertura.remove(), 1500);
+    }, 1700);
   }
 
   // ---------- 2. Título do topo: cada palavra sobe de dentro de uma máscara ----------
@@ -45,7 +45,7 @@
 
   // ---------- 3. Revelar ao rolar, em sequência dentro de cada grade ----------
   document.querySelectorAll(".produtos, .lojas, .passos, .depoimentos, .numeros").forEach((grade) => {
-    [...grade.children].forEach((filho, n) => filho.style.setProperty("--atraso", `${(n % 3) * 0.12}s`));
+    [...grade.children].forEach((filho, n) => filho.style.setProperty("--atraso", `${(n % 3) * 0.18}s`));
   });
   document.querySelectorAll(".secao__cabeca, .historia__texto").forEach((bloco) => bloco.classList.add("revelar-filhos"));
 
@@ -60,9 +60,9 @@
 
   // ---------- 4. Números contando ----------
   const conta = (el) => {
-    const alvo = +el.dataset.conta, sufixo = el.dataset.sufixo || "", t0 = performance.now(), dur = 1400;
+    const alvo = +el.dataset.conta, sufixo = el.dataset.sufixo || "", t0 = performance.now(), dur = 2200;
     const passo = (t) => {
-      const p = Math.min((t - t0) / dur, 1), suave = 1 - Math.pow(1 - p, 3);
+      const p = Math.min((t - t0) / dur, 1), suave = 1 - Math.pow(1 - p, 4);
       el.textContent = Math.round(alvo * suave) + sufixo;
       if (p < 1) requestAnimationFrame(passo);
     };
@@ -75,10 +75,10 @@
 
   // ---------- 5. Parallax suave nas fotos grandes + cabeçalho que some ao descer ----------
   const moveis = [
-    { el: document.querySelector(".hero__fotos .foto--grande img"), v: 0.06 },
-    { el: document.querySelector(".hero__fotos .foto--pequena"), v: -0.08 },
-    { el: document.querySelector(".hero__badge"), v: -0.14 },
-    { el: document.querySelector(".foto--retrato img"), v: 0.08, relativo: true },
+    { el: document.querySelector(".hero__fotos .foto--grande img"), v: 0.03 },
+    { el: document.querySelector(".hero__fotos .foto--pequena"), v: -0.04 },
+    { el: document.querySelector(".hero__badge"), v: -0.06 },
+    { el: document.querySelector(".foto--retrato img"), v: 0.04, relativo: true },
   ].filter((m) => m.el);
   const topo = document.getElementById("topo");
   let ultimoY = scrollY, pedido = false;
@@ -99,7 +99,7 @@
     });
     const desce = y > ultimoY;
     topo.classList.toggle("escondido", desce && y > 500 && !document.getElementById("menu").classList.contains("aberto"));
-    impulso += Math.min(Math.abs(y - ultimoY), 80) * 0.06;
+    impulso += Math.min(Math.abs(y - ultimoY), 60) * 0.02;
     ultimoY = y;
   };
   addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
@@ -108,10 +108,10 @@
   if (trilho) {
     const metade = () => trilho.scrollWidth / 2;
     const anda = () => {
-      impulso *= 0.92;
-      posFaixa -= 0.6 + impulso;
+      impulso *= 0.96;
+      posFaixa -= 0.45 + impulso;
       if (-posFaixa >= metade()) posFaixa += metade();
-      trilho.style.transform = `translate3d(${posFaixa}px, 0, 0) skewX(${-Math.min(impulso, 6)}deg)`;
+      trilho.style.transform = `translate3d(${posFaixa}px, 0, 0)`;
       requestAnimationFrame(anda);
     };
     requestAnimationFrame(anda);
@@ -129,8 +129,8 @@
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty("--rx", `${(-y * 5).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${(x * 6).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${(-y * 2.5).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(x * 3).toFixed(2)}deg`);
       });
       card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
     });
@@ -139,8 +139,8 @@
     document.querySelectorAll(".btn, .whats-flutuante").forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
-        b.style.setProperty("--mx", `${((e.clientX - r.left) / r.width - 0.5) * 8}px`);
-        b.style.setProperty("--my", `${((e.clientY - r.top) / r.height - 0.5) * 6}px`);
+        b.style.setProperty("--mx", `${((e.clientX - r.left) / r.width - 0.5) * 4}px`);
+        b.style.setProperty("--my", `${((e.clientY - r.top) / r.height - 0.5) * 3}px`);
       });
       b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
     });
