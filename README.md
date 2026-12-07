@@ -1,33 +1,29 @@
 # Site — Regiane Canuto Confeitaria (proposta)
 
-Página única, estática (HTML + CSS + JS, sem build). Para ver, abra `index.html` no navegador.
+Landing page em que **a mesma torta atravessa o site**: sobe, é cortada em 8 fatias, gira no cardápio, entra no forno, cai na caixa, a tampa fecha e a caixa vira o card de encomenda.
+Base: template *Fermento* da biblioteca ProfitizeBuild (licença para uso em projetos de clientes; não publicar o prompt).
 
-## Estrutura
-- `index.html` — conteúdo da página
-- `css/style.css` — visual (paleta creme / cacau / rosé / dourado)
-- `js/main.js` — menu mobile, filtro do cardápio, animações e link do WhatsApp
-- `assets/img/` — fotos (ver abaixo)
+## Rodar
+```bash
+npm install
+npm run dev      # http://localhost:5182
+npm run build    # gera dist/ para subir na Vercel, Netlify, Hostinger etc.
+```
 
-## Fotos
-Salve as fotos em `assets/img/` com estes nomes. Enquanto um arquivo não existir, aparece uma ilustração provisória com a etiqueta da foto.
+## Fotos (public/img/)
+| Arquivo | Onde | Situação |
+|---|---|---|
+| `torta-limao.webp` | a torta que atravessa o site e o 1º sabor | **provisória** (foto ilustrativa, não é produto dela) |
+| `torta-sabor2.webp`, `torta-sabor3.webp` | 2º e 3º sabores do cardápio | **provisória** (cópia da torta de limão) |
+| `torta-mesa.webp` | card "2013" | **provisória** (mesma foto) |
+| `forno.webp` | cena "4 lojas no ABC" | da template (forno a lenha) |
+| `caixa-base.webp`, `kraft.webp` | caixa e card de encomenda | da template (kraft, serve) |
+| `gravura.webp` | rodapé | da template (trigo e tomates) — trocar por uma paisagem do ABC ou ilustração doce |
 
-| Arquivo | Onde aparece |
-|---|---|
-| `hero-bolo.jpg` | Topo, foto grande (vertical) |
-| `hero-brigadeiros.jpg` | Topo, foto pequena |
-| `brigadeiros.jpg`, `fatia-torta.jpg`, `pote.jpg`, `brownie.jpg`, `bolo-festa.jpg`, `doces-festa.jpg` | Cardápio |
-| `regiane.jpg` | Nossa história (retrato vertical) |
-
-## WhatsApp
-Em `js/main.js`, preencha `WHATSAPP_NUMERO` (ex.: `5511999999999`). Sem número, os botões levam para a seção de encomendas.
+As tortas precisam ser **fotos de cima, torta inteira, mesma luz e enquadramento**, recortadas em círculo: 1400×1400 px, fundo transparente, borda ocupando 92% do quadrado.
 
 ## A confirmar com a cliente
-Informações tiradas de matérias da imprensa local, confirmar antes de publicar:
-- Início em 2013, depois de 15 anos como designer de interiores
-- 4 lojas no ABC; endereço Rua Nilo Peçanha, 125 · Assunção · São Bernardo do Campo
-- Instagram @regianecanutoconfeitaria
-- Produtos citados: brigadeiros gourmet, fatias de torta, potes, brownie com brigadeiro
+Fatos tirados da imprensa local: início em 2013 após 15 anos como designer de interiores; 4 lojas no ABC; loja na Rua Nilo Peçanha, 125 (Assunção, São Bernardo do Campo); Instagram @regianecanutoconfeitaria.
 
-Marcados como `[preencher]` no site: preços, sabores, endereços das outras 3 lojas, horário, antecedência de encomenda, tamanho da equipe, depoimentos, WhatsApp e e-mail.
-
-Os textos de apresentação são provisórios e podem ser ajustados com a cliente.
+Marcados no site com `[preço]`/`[preencher]`: preços, descrições dos sabores 2 e 3, horário, outras 3 lojas, WhatsApp (links com `data-demo` em `index.html`).
+Sabores "Morango" e "Chocolate" são provisórios.
