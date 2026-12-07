@@ -44,8 +44,8 @@
   }
 
   // ---------- 3. Revelar ao rolar, em sequência dentro de cada grade ----------
-  document.querySelectorAll(".produtos, .lojas, .passos, .depoimentos, .numeros").forEach((grade) => {
-    [...grade.children].forEach((filho, n) => filho.style.setProperty("--atraso", `${(n % 3) * 0.18}s`));
+  document.querySelectorAll(".produtos, .lojas, .passos, .depoimentos, .numeros, .rodape__grid").forEach((grade) => {
+    [...grade.children].forEach((filho, n) => filho.style.setProperty("--atraso", `${(grade.classList.contains("rodape__grid") ? n : n % 3) * 0.12}s`));
   });
   document.querySelectorAll(".secao__cabeca, .historia__texto").forEach((bloco) => bloco.classList.add("revelar-filhos"));
 
