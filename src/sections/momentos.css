@@ -1,0 +1,38 @@
+/* momentos: o título monta letra a letra; as linhas gigantes andam de lado presas à rolagem */
+.momentos { position: relative; z-index: 1; background: var(--rosa); padding-top: calc(200 * var(--su)); overflow: clip; }
+.momentos__titulo {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;
+  font-weight: 800; font-stretch: 75%; font-size: calc(64 * var(--su)); line-height: 0.92; letter-spacing: 0.005em;
+}
+.momentos__titulo .palavra { display: inline-block; white-space: nowrap; }
+.momentos__titulo .letra { display: inline-block; }
+.momentos__linhas { position: relative; z-index: 1; }
+.linha {
+  margin: 0; height: 66svh; display: flex; align-items: center; overflow: visible;
+  font-weight: 800; font-stretch: 75%; font-size: calc(300 * var(--u)); line-height: 0.8; letter-spacing: -0.012em;
+}
+.linha__trilho { display: inline-flex; align-items: center; gap: 0.1em; white-space: nowrap; will-change: transform; padding-left: 6vw; }
+.linha__foto {
+  height: 0.86em; width: auto; aspect-ratio: 1; object-fit: cover; border-radius: 0.11em; rotate: -4deg;
+  box-shadow: 0 0.04em 0.07em rgba(20, 6, 2, 0.32); position: relative; z-index: 3;
+}
+.linha:nth-child(2) .linha__foto { rotate: 5deg; }
+.mo-adesivo { position: absolute; z-index: 4; height: auto; filter: drop-shadow(0 10px 12px rgba(20, 6, 2, 0.35)); pointer-events: none; }
+.mo-adesivo--1 { width: calc(170 * var(--u)); right: 9%; top: 24%; rotate: 14deg; }
+.mo-adesivo--2 { width: calc(150 * var(--u)); left: 6%; top: 47%; rotate: -10deg; }
+.mo-adesivo--3 { width: calc(130 * var(--u)); right: 14%; top: 56%; rotate: 8deg; }
+.mo-adesivo--4 { width: calc(150 * var(--u)); left: 18%; top: 77%; rotate: -16deg; }
+.mo-adesivo--5 { width: calc(140 * var(--u)); right: 6%; top: 86%; rotate: 9deg; }
+
+/* celular: título na régua de site (40), linhas gigantes menores, ainda andando de lado; três adesivos */
+@media (max-width: 760px) {
+  .momentos { padding-top: 150px; }
+  .momentos__titulo { font-size: 40px; }
+  .linha { height: 30svh; font-size: calc(124 * var(--u)); }
+  .linha__trilho { padding-left: 5vw; }
+  .mo-adesivo--1 { width: 86px; right: 3%; top: 14%; }
+  .mo-adesivo--2 { width: 70px; left: 2%; top: 40%; }
+  .mo-adesivo--3 { display: none; }
+  .mo-adesivo--4 { width: 78px; left: 8%; top: 82%; }
+  .mo-adesivo--5 { width: 72px; right: 4%; top: 70%; }
+}

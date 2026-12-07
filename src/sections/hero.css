@@ -1,0 +1,29 @@
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
+/* o rosa termina numa curva larga que desce sobre o chocolate; o pote fica na borda dela */
+.hero__rosa { position: absolute; left: -40vw; top: -165.4svh; width: 180vw; height: 237.4svh; border-radius: 50%; background: var(--rosa); }
+.hero__titulo {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  font-weight: 800; font-stretch: 75%; line-height: 0.8; letter-spacing: -0.012em; text-align: center;
+}
+.hero__linha {
+  display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u));
+  height: calc(92 * var(--u)); font-size: calc(30 * var(--u)); line-height: 1; letter-spacing: 0.01em;
+}
+/* o font-size daqui é o tamanho do logo (motion/hero.js lê e desenha o canvas) */
+.hero__marca { display: inline-flex; margin: 0 calc(-6 * var(--u)); font-size: calc(54 * var(--u)); }
+.hero__marca canvas { display: block; }
+.hero__l { font-size: calc(214 * var(--u)); }
+.hero__l .palavra { display: inline-block; white-space: nowrap; }
+.hero__l .letra { display: inline-block; }
+
+/* celular: as duas linhas na mesma largura (ESFRIAR maior que A CABEÇA), abaixo da aba do lacre; a curva sobe e
+   fica mais aberta, e o pote (menor, sem seguir o cursor) assenta na borda dela */
+@media (max-width: 760px) {
+  .hero { min-height: 520px; }
+  .hero__rosa { left: -50vw; width: 200vw; top: -174.8svh; height: 238.8svh; }
+  .hero__titulo { padding-top: calc(96 * var(--u)); }
+  .hero__linha { height: calc(56 * var(--u)); font-size: calc(17 * var(--u)); gap: calc(8 * var(--u)); }
+  .hero__marca { margin: 0 calc(-4 * var(--u)); font-size: calc(32 * var(--u)); }
+  .hero__l:nth-child(2) { font-size: calc(140 * var(--u)); }
+  .hero__l:nth-child(3) { font-size: calc(115 * var(--u)); }
+}

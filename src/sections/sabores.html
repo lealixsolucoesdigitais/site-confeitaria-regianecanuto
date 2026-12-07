@@ -1,0 +1,37 @@
+<section class="sabores" id="sabores" data-cena aria-labelledby="sabores-titulo">
+  <div class="sabores__fundo" aria-hidden="true"></div>
+  <div class="sabores__curva" aria-hidden="true"></div>
+  <div class="sabores__palco">
+    <div class="sabores__tinta" aria-hidden="true"></div>
+    <h2 class="sabores__titulo" id="sabores-titulo" aria-live="polite">
+      <span class="sabores__o">O</span>
+      <span class="sabores__nome">BRIGADEIRO</span>
+    </h2>
+    <div class="sabores__fotos" aria-hidden="true">
+      <img class="adesivo adesivo--1" src="/img/foto-colher.webp" alt="" width="760" height="760" loading="lazy" />
+      <img class="adesivo adesivo--2" src="/img/foto-crianca.webp" alt="" width="760" height="760" loading="lazy" />
+      <img class="adesivo adesivo--3" src="/img/foto-casquinha.webp" alt="" width="760" height="760" loading="lazy" />
+      <img class="adesivo adesivo--4" src="/img/foto-brinde.webp" alt="" width="760" height="760" loading="lazy" />
+    </div>
+    <div class="sabores__info">
+      <p class="sabores__desc">Brigadeiro cremoso de colher, em camadas com massa de chocolate até a borda do pote.</p>
+      <a class="botao botao--escuro" href="#pedir">Quero esse</a>
+    </div>
+    <a class="selo-pedir" href="#pedir" aria-label="Encomendar agora">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="selo-volta" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" /></defs>
+        <circle cx="100" cy="100" r="96" class="selo-pedir__disco" />
+        <circle cx="100" cy="100" r="88" class="selo-pedir__picote" />
+        <text class="selo-pedir__volta"><textPath href="#selo-volta" textLength="436">ENCOMENDE • ENCOMENDE •</textPath></text>
+        <path class="selo-pedir__colher" d="M100 66c-10 0-17 8-17 18 0 8 5 14 12 17l-2 32c0 4 3 6 7 6s7-2 7-6l-2-32c7-3 12-9 12-17 0-10-7-18-17-18z" />
+      </svg>
+    </a>
+    <nav class="seletor" aria-label="Escolha o sabor">
+      <button class="seletor__pote is-ativo" type="button" data-sabor="0" aria-pressed="true"><img src="/img/pote-chocolate.webp" data-retrato="pote-chocolate" alt="" width="482" height="560" loading="lazy" /><span class="so-leitor">Brigadeiro</span></button>
+      <button class="seletor__pote" type="button" data-sabor="1" aria-pressed="false"><img src="/img/pote-morango.webp" data-retrato="pote-morango" alt="" width="482" height="560" loading="lazy" /><span class="so-leitor">Morango</span></button>
+      <button class="seletor__pote" type="button" data-sabor="2" aria-pressed="false"><img src="/img/pote-pistache.webp" data-retrato="pote-pistache" alt="" width="482" height="560" loading="lazy" /><span class="so-leitor">Pistache</span></button>
+      <button class="seletor__pote" type="button" data-sabor="3" aria-pressed="false"><img src="/img/pote-maracuja.webp" data-retrato="pote-maracuja" alt="" width="482" height="560" loading="lazy" /><span class="so-leitor">Maracujá</span></button>
+      <button class="seletor__pote" type="button" data-sabor="4" aria-pressed="false"><img src="/img/pote-acai.webp" data-retrato="pote-acai" alt="" width="482" height="560" loading="lazy" /><span class="so-leitor">Amora</span></button>
+    </nav>
+  </div>
+</section>

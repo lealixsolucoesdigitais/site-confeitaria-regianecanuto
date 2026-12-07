@@ -1,0 +1,55 @@
+*, *::before, *::after { box-sizing: border-box; }
+/* nunca rolar para o lado (clip, não hidden: hidden quebra o position: sticky do palco do sabor) */
+html { -webkit-text-size-adjust: 100%; scrollbar-width: none; overflow-x: clip; overscroll-behavior-x: none; -webkit-tap-highlight-color: transparent; }
+html::-webkit-scrollbar { display: none; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0;
+  background: var(--choco);
+  color: var(--choco);
+  font-family: var(--f-texto);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+main { position: relative; }
+
+/* o pote e a faixa: um canvas por cima das seções, sem pegar o mouse. Altura da tela grande (100lvh): no celular a
+   barra do navegador some e volta rolando, e o canvas não muda de tamanho por isso */
+.palco { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: 20; pointer-events: none; }
+/* a sombra do pote e da faixa (a mesma dos objetos do mural) é desenhada no próprio WebGL (src/three/sombra.js):
+   um filter: drop-shadow aqui refaria um desfoque na tela cheia a cada quadro */
+
+/* textura de papel amassado por cima de tudo. A imagem é o vinco em preto com transparência (o mesmo que multiplicar
+   pelo papel cinza), então a camada não usa mix-blend-mode, que obrigaria o navegador a refazer a tela inteira a cada
+   quadro */
+.papel {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  opacity: 0.42; will-change: transform;
+}
+.papel svg { width: 100%; height: 100%; display: block; }
+
+/* barra de rolagem própria: um fio que aparece ao rolar */
+.barra { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 80; opacity: 0; transition: opacity 0.5s; }
+.barra--on { opacity: 1; }
+.barra--nada { display: none; }
+.barra__fio { position: absolute; right: 2px; top: 0; width: 4px; border-radius: 4px; background: var(--creme); box-shadow: 0 0 0 1.5px var(--choco); transition: width 0.3s; cursor: grab; }
+.barra--arrasto .barra__fio { width: 7px; }
+@media (hover: hover) and (pointer: fine) {
+  .barra:hover { opacity: 1; }
+  .barra:hover .barra__fio { width: 7px; }
+}
+@media (hover: none) { .barra { pointer-events: none; } }
+
+/* o que anda em paralaxe (e tem sombra em filter) ganha camada própria: a sombra é desenhada uma vez, e o
+   movimento é só composição */
+[data-v] { will-change: transform; }

@@ -1,0 +1,44 @@
+/* Bagel Fat One (OFL, Google Fonts): a letra do logo; servida pelo próprio site e pré-carregada no index.html */
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/bagel-fat-one-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bagel Fat One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/bagel-fat-one-latin-ext-400.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --rosa: #f4b8ae;
+  --choco: #5c1424;
+  --creme: #fff3ec;
+  --kraft: #b98a57;
+  --pistache: #7fc241;
+  --morango: #e8263d;
+  --maracuja: #ffc21f;
+  --acai: #5b2a86;
+  --chocolate: #6b3a23;
+
+  --f-texto: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-marca: 'Bagel Fat One', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+  /* escala de site (docs/escala.md): 1 px de design até 1280, só encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+  /* escala de cena (hero, palco do sabor, linhas gigantes, rodapé): acompanha a tela */
+  --u: min(100vw / 1440, 100svh / 900);
+
+  --ease-pula: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sai: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 760px) {
+  /* a altura de referência é a de um celular com a barra do navegador à mostra (svh), não a da tela inteira */
+  :root { --su: min(1px, 100vw / 390); --u: min(100vw / 390, 100svh / 700); }
+}

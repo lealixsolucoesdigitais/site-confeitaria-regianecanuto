@@ -1,0 +1,23 @@
+{
+  "name": "scoopie",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5310 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5310 --strictPort",
+    "imagens": "node fonte/imagens.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "gsap": "3.15.0",
+    "lenis": "1.3.27",
+    "matter-js": "0.20.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "vite": "8.3.5"
+  }
+}

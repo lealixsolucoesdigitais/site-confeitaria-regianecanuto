@@ -1,293 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regiane Canuto Confeitaria | Doces gourmet no ABC</title>
-  <meta name="description" content="Confeitaria gourmet no Grande ABC desde 2013. Brigadeiros, fatias de torta, potes, brownies e bolos para encomenda.">
-  <meta name="theme-color" content="#3b2219">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regiane Canuto Confeitaria · Doces de pote, tortas e brigadeiros no ABC</title>
+  <meta name="description" content="Confeitaria gourmet no Grande ABC desde 2013: doces de pote, tortas, brigadeiros e encomendas. A Regiane tá aqui pra adoçar o seu dia." />
+  <meta name="theme-color" content="#f4b8ae" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/bagel-fat-one-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    /* antes do CSS chegar: só o rosa da abertura (o canvas desenha por cima e tira este fundo) */
+    html, body { margin: 0; background: #f4b8ae; }
+    .abertura { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; background: #f4b8ae; }
+  </style>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-reduced');
+  </script>
 </head>
 <body>
-
-  <!-- ===== Cabeçalho ===== -->
-  <header class="topo" id="topo">
-    <div class="container topo__inner">
-      <a href="#inicio" class="marca" aria-label="Regiane Canuto Confeitaria, início">
-        <span class="marca__nome">Regiane Canuto</span>
-        <span class="marca__sub">confeitaria</span>
-      </a>
-      <nav class="menu" id="menu" aria-label="Menu principal">
-        <a href="#cardapio">Cardápio</a>
-        <a href="#historia">Nossa história</a>
-        <a href="#encomendas">Encomendas</a>
-        <a href="#lojas">Lojas</a>
-        <a href="#" class="btn btn--pequeno js-whats">Pedir pelo WhatsApp</a>
-      </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
+  <!-- @secao abertura -->
+  <!-- @secao lacre -->
   <main>
-
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="inicio">
-      <div class="container hero__grid">
-        <div class="hero__texto revelar">
-          <p class="selo">Confeitaria gourmet no Grande ABC · desde 2013</p>
-          <h1>Doces feitos à mão para os momentos que <em>merecem</em> ser lembrados.</h1>
-          <p class="hero__lead">Brigadeiros, fatias de torta, potes e bolos preparados todos os dias com ingredientes selecionados. Passe numa das nossas lojas ou encomende para a sua festa.</p>
-          <div class="hero__acoes">
-            <a href="#" class="btn js-whats">Fazer uma encomenda</a>
-            <a href="#cardapio" class="btn btn--contorno">Ver o cardápio</a>
-          </div>
-        </div>
-        <div class="hero__fotos revelar">
-          <figure class="foto foto--grande" data-rotulo="Foto: bolo de destaque">
-            <img src="assets/img/hero-bolo.jpg" alt="Bolo decorado da Regiane Canuto Confeitaria" loading="eager">
-          </figure>
-          <figure class="foto foto--pequena" data-rotulo="Foto: brigadeiros">
-            <img src="assets/img/hero-brigadeiros.jpg" alt="Caixa de brigadeiros gourmet" loading="eager">
-          </figure>
-          <div class="hero__badge">
-            <strong>4</strong>
-            <span>lojas no<br>ABC Paulista</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Faixa ===== -->
-    <div class="faixa" aria-hidden="true">
-      <div class="faixa__trilho">
-        <span>Brigadeiros gourmet</span><i>✦</i><span>Fatias de torta</span><i>✦</i><span>Potes</span><i>✦</i><span>Brownies</span><i>✦</i><span>Bolos para festa</span><i>✦</i>
-        <span>Brigadeiros gourmet</span><i>✦</i><span>Fatias de torta</span><i>✦</i><span>Potes</span><i>✦</i><span>Brownies</span><i>✦</i><span>Bolos para festa</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ===== Cardápio ===== -->
-    <section class="secao" id="cardapio">
-      <div class="container">
-        <div class="secao__cabeca revelar">
-          <p class="sobretitulo">Cardápio</p>
-          <h2>O que sai da nossa cozinha</h2>
-          <p>Uma seleção do que você encontra nas lojas. Os sabores mudam com a estação. Acompanhe as novidades no Instagram.</p>
-        </div>
-
-        <div class="filtros revelar" role="tablist" aria-label="Filtrar cardápio">
-          <button class="filtro ativo" data-filtro="todos" role="tab" aria-selected="true">Todos</button>
-          <button class="filtro" data-filtro="vitrine" role="tab" aria-selected="false">Na vitrine</button>
-          <button class="filtro" data-filtro="festa" role="tab" aria-selected="false">Para festas</button>
-        </div>
-
-        <div class="produtos">
-          <article class="produto revelar" data-cat="vitrine">
-            <figure class="foto" data-rotulo="Foto: brigadeiros gourmet"><img src="assets/img/brigadeiros.jpg" alt="Brigadeiros gourmet" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Brigadeiros gourmet</h3>
-              <p>Os clássicos e os sabores da estação, feitos em pequenos lotes. Sabores: [preencher].</p>
-              <span class="preco">[preencher preço]</span>
-            </div>
-          </article>
-          <article class="produto revelar" data-cat="vitrine">
-            <figure class="foto" data-rotulo="Foto: fatia de torta"><img src="assets/img/fatia-torta.jpg" alt="Fatia de torta" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Fatias de torta</h3>
-              <p>Camadas generosas de massa, recheio e cobertura, servidas na loja ou para viagem.</p>
-              <span class="preco">[preencher preço]</span>
-            </div>
-          </article>
-          <article class="produto revelar" data-cat="vitrine">
-            <figure class="foto" data-rotulo="Foto: pote"><img src="assets/img/pote.jpg" alt="Doce no pote" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Potes</h3>
-              <p>Doce de colher em camadas para comer onde estiver. Prático para presentear.</p>
-              <span class="preco">[preencher preço]</span>
-            </div>
-          </article>
-          <article class="produto revelar" data-cat="vitrine">
-            <figure class="foto" data-rotulo="Foto: brownie"><img src="assets/img/brownie.jpg" alt="Brownie com brigadeiro" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Brownie com brigadeiro</h3>
-              <p>Brownie úmido de chocolate coberto com uma camada farta de brigadeiro.</p>
-              <span class="preco">[preencher preço]</span>
-            </div>
-          </article>
-          <article class="produto revelar" data-cat="festa">
-            <figure class="foto" data-rotulo="Foto: bolo de festa"><img src="assets/img/bolo-festa.jpg" alt="Bolo decorado para festa" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Bolos para festa</h3>
-              <p>Bolos decorados sob encomenda para aniversários, chás e comemorações.</p>
-              <span class="preco">Sob encomenda</span>
-            </div>
-          </article>
-          <article class="produto revelar" data-cat="festa">
-            <figure class="foto" data-rotulo="Foto: mesa de doces"><img src="assets/img/doces-festa.jpg" alt="Mesa de docinhos para festa" loading="lazy"></figure>
-            <div class="produto__corpo">
-              <h3>Docinhos para festa</h3>
-              <p>Brigadeiros e doces finos no cento para completar a sua mesa.</p>
-              <span class="preco">Sob encomenda</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="centro revelar">
-          <a href="#" class="btn js-whats">Pedir o cardápio completo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== História ===== -->
-    <section class="secao secao--escura" id="historia">
-      <div class="container historia">
-        <figure class="foto foto--retrato revelar" data-rotulo="Foto: Regiane na cozinha">
-          <img src="assets/img/regiane.jpg" alt="Regiane Canuto, fundadora da confeitaria" loading="lazy">
-        </figure>
-        <div class="historia__texto revelar">
-          <p class="sobretitulo">Nossa história</p>
-          <h2>Da prancheta de design para a cozinha</h2>
-          <p>Por 15 anos, Regiane trabalhou como designer de interiores. Em 2013 os doces deixaram de ser hobby: começou a vender o que fazia em casa e não parou mais.</p>
-          <p>Com estudo, cursos e muito trabalho, o que nasceu na cozinha de casa virou loja, e depois uma rede de confeitarias no ABC Paulista. O cuidado com cada detalhe, herdado do design, continua o mesmo.</p>
-          <ul class="numeros">
-            <li><strong>2013</strong><span>o primeiro doce vendido</span></li>
-            <li><strong>4</strong><span>lojas no ABC</span></li>
-            <li><strong>[nº]</strong><span>pessoas na equipe</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Encomendas ===== -->
-    <section class="secao" id="encomendas">
-      <div class="container">
-        <div class="secao__cabeca revelar">
-          <p class="sobretitulo">Encomendas</p>
-          <h2>Sua festa com doces da Regiane, em 3 passos</h2>
-        </div>
-        <ol class="passos">
-          <li class="passo revelar">
-            <span class="passo__num">1</span>
-            <h3>Conte o que você quer</h3>
-            <p>Chame no WhatsApp com a data, o número de convidados e o tema da festa.</p>
-          </li>
-          <li class="passo revelar">
-            <span class="passo__num">2</span>
-            <h3>Receba a proposta</h3>
-            <p>Montamos as opções de bolo e doces com valores. Ajustamos até ficar do seu jeito.</p>
-          </li>
-          <li class="passo revelar">
-            <span class="passo__num">3</span>
-            <h3>Retire ou receba</h3>
-            <p>Com o pedido confirmado, é só retirar na loja escolhida ou combinar a entrega.</p>
-          </li>
-        </ol>
-        <p class="aviso revelar">Antecedência mínima para encomendas: <strong>[preencher]</strong></p>
-      </div>
-    </section>
-
-    <!-- ===== Depoimentos ===== -->
-    <section class="secao secao--rosa" id="depoimentos">
-      <div class="container">
-        <div class="secao__cabeca revelar">
-          <p class="sobretitulo">Quem prova, volta</p>
-          <h2>O que dizem os clientes</h2>
-        </div>
-        <div class="depoimentos">
-          <blockquote class="depoimento revelar">
-            <p>“[preencher com um depoimento real do Google ou Instagram]”</p>
-            <cite>[Nome do cliente]</cite>
-          </blockquote>
-          <blockquote class="depoimento revelar">
-            <p>“[preencher com um depoimento real do Google ou Instagram]”</p>
-            <cite>[Nome do cliente]</cite>
-          </blockquote>
-          <blockquote class="depoimento revelar">
-            <p>“[preencher com um depoimento real do Google ou Instagram]”</p>
-            <cite>[Nome do cliente]</cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Lojas ===== -->
-    <section class="secao" id="lojas">
-      <div class="container">
-        <div class="secao__cabeca revelar">
-          <p class="sobretitulo">Lojas</p>
-          <h2>Venha nos visitar</h2>
-          <p>Horário de funcionamento: <strong>[preencher]</strong></p>
-        </div>
-        <div class="lojas">
-          <article class="loja revelar">
-            <h3>São Bernardo do Campo · Assunção</h3>
-            <p>Rua Nilo Peçanha, 125 · Assunção<br>São Bernardo do Campo, SP</p>
-            <a class="link-seta" href="https://www.google.com/maps/search/?api=1&query=Rua+Nilo+Pe%C3%A7anha+125+Assun%C3%A7%C3%A3o+S%C3%A3o+Bernardo+do+Campo" target="_blank" rel="noopener">Como chegar</a>
-          </article>
-          <article class="loja revelar">
-            <h3>[Cidade · Bairro]</h3>
-            <p>[preencher endereço]</p>
-            <span class="link-seta link-seta--off">Como chegar</span>
-          </article>
-          <article class="loja revelar">
-            <h3>[Cidade · Bairro]</h3>
-            <p>[preencher endereço]</p>
-            <span class="link-seta link-seta--off">Como chegar</span>
-          </article>
-          <article class="loja revelar">
-            <h3>[Cidade · Bairro]</h3>
-            <p>[preencher endereço]</p>
-            <span class="link-seta link-seta--off">Como chegar</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Instagram ===== -->
-    <section class="insta">
-      <div class="container insta__inner revelar">
-        <div>
-          <p class="sobretitulo">No Instagram</p>
-          <h2>Novidades da vitrine todos os dias</h2>
-        </div>
-        <a class="btn btn--claro" href="https://www.instagram.com/regianecanutoconfeitaria/" target="_blank" rel="noopener">@regianecanutoconfeitaria</a>
-      </div>
-    </section>
-
+    <!-- @secao hero -->
+    <!-- @secao mural -->
+    <!-- @secao sabores -->
+    <!-- @secao momentos -->
+    <!-- @secao pedir -->
   </main>
-
-  <!-- ===== Rodapé ===== -->
-  <footer class="rodape">
-    <div class="container rodape__grid">
-      <div>
-        <span class="marca__nome">Regiane Canuto</span>
-        <span class="marca__sub">confeitaria</span>
-        <p>Confeitaria gourmet no Grande ABC desde 2013.</p>
-      </div>
-      <div>
-        <h4>Contato</h4>
-        <p>WhatsApp: [preencher]<br>E-mail: [preencher]</p>
-      </div>
-      <div>
-        <h4>Siga</h4>
-        <p><a href="https://www.instagram.com/regianecanutoconfeitaria/" target="_blank" rel="noopener">Instagram</a></p>
-      </div>
-    </div>
-    <div class="container rodape__base">
-      <small>© <span id="ano"></span> Regiane Canuto Confeitaria. Todos os direitos reservados.</small>
-    </div>
-  </footer>
-
-  <!-- Botão flutuante do WhatsApp -->
-  <a href="#" class="whats-flutuante js-whats" aria-label="Fazer pedido pelo WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-1.58A12.06 12.06 0 0 0 16.04 27C22.68 27 28 21.62 28 15S22.68 3 16.04 3zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-4.86.94.96-4.72-.24-.38A9.7 9.7 0 0 1 6.3 15c0-5.38 4.38-9.76 9.74-9.76 5.38 0 9.66 4.38 9.66 9.76 0 5.4-4.28 9.8-9.66 9.8zm5.36-7.3c-.3-.14-1.74-.86-2-.96-.28-.1-.48-.14-.68.14-.2.3-.78.96-.96 1.16-.18.2-.36.22-.66.08-.3-.14-1.26-.46-2.4-1.48-.88-.8-1.48-1.76-1.66-2.06-.18-.3-.02-.46.14-.6.12-.14.3-.36.44-.54.14-.18.2-.3.3-.5.1-.2.04-.38-.02-.54-.08-.14-.68-1.62-.92-2.22-.24-.58-.5-.5-.68-.5h-.58c-.2 0-.52.08-.8.38-.28.3-1.04 1.02-1.04 2.48s1.06 2.88 1.22 3.08c.14.2 2.1 3.2 5.08 4.48.7.3 1.26.48 1.7.62.72.22 1.36.2 1.88.12.58-.08 1.74-.72 2-1.4.24-.7.24-1.28.16-1.4-.06-.12-.26-.2-.56-.34z"/></svg>
-    <span>Peça já</span>
-  </a>
-
-  <script src="js/main.js"></script>
+  <!-- @secao rodape -->
+  <canvas class="palco" aria-hidden="true"></canvas>
+  <!-- @secao papel -->
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

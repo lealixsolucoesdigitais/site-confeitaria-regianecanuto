@@ -1,0 +1,42 @@
+/* rodapé: chocolate com a borda de cima em curva; potes, colheres e ícones caem com física (motion/fisica.js) */
+.rodape {
+  position: relative; z-index: 1; background: var(--choco); color: var(--creme); height: 100svh; min-height: 620px;
+  display: flex; flex-direction: column; justify-content: space-between; padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(26 * var(--u));
+  touch-action: pan-y; overflow-x: clip;
+}
+.rodape__curva { position: absolute; left: -20%; width: 140%; top: -12svh; height: 30svh; border-radius: 50%; background: var(--choco); z-index: -1; }
+.rodape__nav { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 16px; padding-right: calc(210 * var(--u)); }
+.rodape__nav a, .rodape__redes a {
+  color: var(--creme); text-decoration: none; font-weight: 800; font-stretch: 75%; letter-spacing: 0.04em; text-transform: uppercase;
+  background: linear-gradient(var(--rosa), var(--rosa)) 0 100% / 0 3px no-repeat; transition: color 0.25s, background-size 0.35s var(--ease-sai);
+}
+.rodape__nav a { font-size: calc(24 * var(--u)); padding-bottom: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.is-scrolling) .rodape__nav a:hover, html:not(.is-scrolling) .rodape__redes a:hover { color: var(--rosa); background-size: 100% 3px; }
+}
+.rodape__nav a:focus-visible, .rodape__redes a:focus-visible { outline: 3px solid var(--rosa); outline-offset: 4px; border-radius: 2px; }
+.rodape__meio { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+/* o font-size daqui é o tamanho do logo (main.js lê e desenha o canvas) */
+.rodape__marca { font-size: calc(118 * var(--u)); }
+.rodape__marca canvas { display: block; }
+.rodape__frase {
+  display: flex; flex-direction: column; align-items: center; margin-top: calc(-6 * var(--u));
+  font-weight: 800; font-stretch: 75%; font-size: calc(230 * var(--u)); line-height: 0.8; letter-spacing: -0.012em; color: var(--rosa); text-align: center;
+}
+.rodape__base { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 600; opacity: 0.85; }
+.rodape__redes a { font-size: 13px; }
+.rodape__fisica { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.rodape.is-pegando { cursor: grabbing; }
+.rodape.is-sobre { cursor: grab; }
+
+/* celular: os links em duas colunas (alvos de 44 px), o logo e ESFRIAR A CABEÇA na largura da tela, a linha de
+   baixo empilhada; menos corpos na física (motion/fisica.js) */
+@media (max-width: 760px) {
+  .rodape { min-height: 640px; padding: 26px 18px 18px; }
+  .rodape__nav { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; column-gap: 28px; padding-right: 0; }
+  .rodape__nav a { font-size: 19px; padding: 11px 0; }
+  .rodape__marca { font-size: calc(62 * var(--u)); }
+  .rodape__frase { font-size: calc(112 * var(--u)); }
+  .rodape__base { flex-direction: column-reverse; align-items: flex-start; gap: 2px; font-size: 12px; }
+  .rodape__redes a { display: inline-block; padding: 14px 3px; font-size: 12px; }
+}

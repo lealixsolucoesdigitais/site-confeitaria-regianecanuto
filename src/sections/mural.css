@@ -1,0 +1,40 @@
+/* a porta da geladeira: chocolate, objetos presos por ímãs, o papel kraft com o texto */
+.mural { position: relative; height: 185svh; min-height: 1250px; }
+.obj { position: absolute; margin: 0; }
+.obj > img:first-child { width: 100%; height: auto; filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(20, 6, 2, 0.45)); }
+.ima { position: absolute; height: auto; filter: drop-shadow(0 calc(6 * var(--u)) calc(6 * var(--u)) rgba(20, 6, 2, 0.5)); }
+
+.obj--lista { left: 6%; top: 7%; width: calc(230 * var(--u)); rotate: -7deg; }
+.obj--lista .ima { width: 30%; left: 38%; top: -6%; rotate: 12deg; }
+.obj--ingresso { left: 24%; top: 1.5%; width: calc(290 * var(--u)); rotate: 6deg; }
+/* o texto acompanha a largura do papel (cqw), no desktop e no celular */
+.kraft { left: 53%; top: 8%; width: calc(560 * var(--u)); rotate: 2.5deg; container-type: inline-size; }
+.kraft__papel { width: 100%; height: auto; }
+.kraft .ima--casquinha { width: 13%; left: 5%; top: -3%; rotate: -14deg; }
+.kraft .ima--sol { width: 16%; right: 4%; top: -2.5%; rotate: 9deg; }
+.kraft__texto {
+  position: absolute; left: 11%; right: 11%; top: 14%;
+  font-weight: 800; font-stretch: 75%; font-size: 9.64cqw; line-height: 0.92; letter-spacing: 0.005em;
+  color: var(--choco);
+}
+.kraft__texto .l { display: block; }
+.kraft__texto .palavra { display: inline-block; white-space: nowrap; }
+.kraft__texto .letra { display: inline-block; }
+.obj--polaroide { left: 3.5%; top: 45%; width: calc(270 * var(--u)); rotate: 5deg; }
+.obj--polaroide .ima { width: 24%; left: 40%; top: -4%; }
+.obj--convite { left: 31%; top: 53%; width: calc(250 * var(--u)); rotate: -5deg; }
+.obj--convite .ima { width: 20%; left: 70%; top: -5%; rotate: 18deg; }
+.obj--desenho { left: 69%; top: 58%; width: calc(330 * var(--u)); rotate: -4deg; }
+.obj--desenho .ima { width: 17%; left: 8%; top: -6%; rotate: -10deg; }
+
+/* celular: uma coluna. Ingresso e lista no alto, o papel kraft à direita (o pote desce pela beirada esquerda, sem
+   cobrir o texto), polaroide e convite lado a lado, o desenho embaixo; o fim fica livre para o pote pousar na onda */
+@media (max-width: 760px) {
+  .mural { height: 205svh; min-height: 1400px; overflow-x: clip; }
+  .obj--ingresso { left: -3%; top: 1.5%; width: 60%; }
+  .obj--lista { left: 63%; top: 3%; width: 38%; }
+  .kraft { left: 31%; top: 15.5%; width: 74%; }
+  .obj--polaroide { left: 2%; top: 41%; width: 48%; }
+  .obj--convite { left: 53%; top: 46%; width: 43%; }
+  .obj--desenho { left: 22%; top: 62%; width: 56%; }
+}

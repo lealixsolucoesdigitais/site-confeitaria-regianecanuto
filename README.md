@@ -1,33 +1,36 @@
-# Site — Regiane Canuto Confeitaria (proposta)
+# Site — Regiane Canuto Confeitaria (proposta, versão "pote")
 
-Página única, estática (HTML + CSS + JS, sem build). Para ver, abra `index.html` no navegador.
+O pote de doce em 3D é o fio do site: aparece no hero, desce pela porta da geladeira, pousa na onda e rola, e o rótulo descola virando a faixa "QUANDO A VIDA AMARGA, A GENTE ADOÇA". No palco dos sabores, a cada sabor ele dá uma volta e troca o rótulo.
+Base: template *Scoopie* da biblioteca ProfitizeBuild (licença para projetos de clientes; não publicar o prompt).
 
-## Estrutura
-- `index.html` — conteúdo da página
-- `css/style.css` — visual (paleta creme / cacau / rosé / dourado)
-- `js/main.js` — menu mobile, filtro do cardápio, animações e link do WhatsApp
-- `assets/img/` — fotos (ver abaixo)
+## Rodar
+```bash
+npm ci
+npm run dev      # http://localhost:5310
+npm run build    # gera dist/ (Cloudflare Pages: build "npm run build", saída "dist")
+```
 
-## Fotos
-Salve as fotos em `assets/img/` com estes nomes. Enquanto um arquivo não existir, aparece uma ilustração provisória com a etiqueta da foto.
+## Onde mexer
+- `src/config.js`: nome (`MARCA`), sabores (nome, cores, texto, rótulo), frase da faixa e medidas do pote.
+- `src/sections/*.html`: textos de cada seção. Cores em `src/styles/tokens.css` (vinho #5c1424, rosé #f4b8ae, creme #fff3ec, tiradas da etiqueta).
 
-| Arquivo | Onde aparece |
-|---|---|
-| `hero-bolo.jpg` | Topo, foto grande (vertical) |
-| `hero-brigadeiros.jpg` | Topo, foto pequena |
-| `brigadeiros.jpg`, `fatia-torta.jpg`, `pote.jpg`, `brownie.jpg`, `bolo-festa.jpg`, `doces-festa.jpg` | Cardápio |
-| `regiane.jpg` | Nossa história (retrato vertical) |
+## Fotos para trocar (do Instagram dela)
+Entram pelo conversor, que corta no tamanho certo:
+```bash
+npm run imagens -- foto colher <arquivo>      # adesivos do palco dos sabores (quadradas):
+npm run imagens -- foto crianca <arquivo>     #   colher, crianca, casquinha, brinde
+npm run imagens -- foto casquinha <arquivo>   #   (hoje são de sorvete: casquinha principalmente)
+npm run imagens -- foto brinde <arquivo>
+npm run imagens -- foto comemorar <arquivo>   # linhas "PRA COMEMORAR / DIVIDIR / ESQUECER"
+npm run imagens -- foto dividir <arquivo>
+npm run imagens -- foto esquecer <arquivo>
+npm run imagens -- chamada <arquivo>          # foto em pé (2:3) ao lado do "BORA ADOÇAR?"
+npm run imagens -- rotulo <id> <arquivo>      # arte do rótulo de um sabor (ids: chocolate, morango, pistache, maracuja, acai)
+```
 
-## WhatsApp
-Em `js/main.js`, preencha `WHATSAPP_NUMERO` (ex.: `5511999999999`). Sem número, os botões levam para a seção de encomendas.
-
-## A confirmar com a cliente
-Informações tiradas de matérias da imprensa local, confirmar antes de publicar:
-- Início em 2013, depois de 15 anos como designer de interiores
-- 4 lojas no ABC; endereço Rua Nilo Peçanha, 125 · Assunção · São Bernardo do Campo
-- Instagram @regianecanutoconfeitaria
-- Produtos citados: brigadeiros gourmet, fatias de torta, potes, brownie com brigadeiro
-
-Marcados como `[preencher]` no site: preços, sabores, endereços das outras 3 lojas, horário, antecedência de encomenda, tamanho da equipe, depoimentos, WhatsApp e e-mail.
-
-Os textos de apresentação são provisórios e podem ser ajustados com a cliente.
+## Ainda da template / provisório
+- Sabores e descrições (Brigadeiro, Morango, Pistache, Maracujá, Amora) — confirmar com a cliente.
+- Artes dos rótulos (estampas de sorvete), fotos dos adesivos, dos momentos e da chamada (mostram potes de sorvete).
+- Objetos do mural: a lista de compras fala "sorvete"; o desenho e o ímã mostram sorvete.
+- `[preencher]`: link do WhatsApp (`src/main.js` e `pedir.html`), endereços das outras 3 lojas.
+- Fatos tirados da imprensa (confirmar): desde 2013, 4 lojas no ABC, Rua Nilo Peçanha, 125 (SBC), @regianecanutoconfeitaria.

@@ -1,0 +1,38 @@
+/* a chamada: card de chocolate arredondado ao lado da foto em card (escala de site, fecho) */
+.pedir { position: relative; z-index: 1; background: var(--rosa); padding: calc(140 * var(--su)) calc(40 * var(--su)) calc(220 * var(--su)); }
+.pedir__grade {
+  max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 0.92fr 1fr; gap: calc(28 * var(--su));
+  align-items: stretch; min-height: min(620px, 72svh);
+}
+.pedir__foto { margin: 0; border-radius: calc(48 * var(--su)); overflow: hidden; rotate: -2deg; box-shadow: 0 14px 30px rgba(20, 6, 2, 0.3); }
+.pedir__foto img { width: 100%; height: 100%; object-fit: cover; }
+.pedir__card {
+  background: var(--choco); color: var(--creme); border-radius: calc(48 * var(--su)); rotate: 1.5deg;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: calc(56 * var(--su)) calc(48 * var(--su)); box-shadow: 0 14px 30px rgba(20, 6, 2, 0.3);
+}
+.pedir__titulo {
+  display: flex; flex-direction: column; align-items: center; font-weight: 800; font-stretch: 75%; font-size: calc(80 * var(--su));
+  line-height: 0.86; color: var(--rosa);
+}
+.pedir__titulo .palavra { display: inline-block; white-space: nowrap; }
+.pedir__titulo .letra { display: inline-block; }
+.pedir__txt { max-width: 30ch; margin: calc(26 * var(--su)) 0 calc(36 * var(--su)); font-size: calc(18 * var(--su)); line-height: 1.4; font-weight: 600; }
+.pedir__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.botao--creme { background: var(--creme); color: var(--choco); border-color: var(--creme); }
+.botao--linha { background: transparent; color: var(--creme); border-color: var(--creme); }
+@media (hover: hover) and (pointer: fine) {
+  .botao--creme:hover { background: var(--rosa); border-color: var(--rosa); color: var(--choco); }
+  .botao--linha:hover { background: var(--creme); color: var(--choco); }
+}
+
+/* celular: a foto em cima, o card embaixo, os botões na largura toda */
+@media (max-width: 760px) {
+  .pedir { padding: 72px 16px 150px; }
+  .pedir__grade { grid-template-columns: 1fr; gap: 18px; min-height: 0; }
+  .pedir__foto { aspect-ratio: 4 / 5; border-radius: 30px; }
+  .pedir__card { border-radius: 30px; padding: 40px 22px 32px; }
+  .pedir__titulo { font-size: 46px; }
+  .pedir__txt { font-size: 17px; margin: 16px 0 24px; }
+  .pedir__botoes { flex-direction: column; align-self: stretch; }
+}

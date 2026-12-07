@@ -1,0 +1,3 @@
+.abertura { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; pointer-events: none; }
+/* as letras do logo na abertura, animadas pelo navegador (motion/abertura.js), por cima do rosa do canvas */
+.abertura__letras { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 56; pointer-events: none; }
