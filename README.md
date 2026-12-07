@@ -16,7 +16,7 @@ Salve as fotos em `assets/img/` com estes nomes. Enquanto um arquivo não existi
 | `hero-bolo.jpg` | Topo, foto grande (vertical) |
 | `hero-frutas-vermelhas.jpg` | Topo, foto pequena |
 | `matilda-tone.jpg`, `torta-chocolate-camadas.jpg`, `bolo-frutas-vermelhas.jpg`, `torta-uva.jpg`, `torta-wafer.jpg`, `pave-uva.jpg` | Cardápio |
-| `loja-bolo-morango.jpg` | Nossa história (vertical). Trocar por uma foto da Regiane quando ela mandar |
+| `fachada.jpg` | Nossa história (vertical): fachada da loja. Pode virar uma foto da Regiane quando ela mandar |
 
 ## WhatsApp
 Em `js/main.js`, `WHATSAPP_NUMERO` já está com o número do Linktree dela (5511957142784). Delivery: https://regianecanutoconfeitaria.menudino.com/
