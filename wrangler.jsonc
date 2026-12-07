@@ -1,0 +1,9 @@
+// Publicação na Cloudflare (Workers com arquivos estáticos): o site é a pasta raiz, sem build.
+// O .assetsignore tira do ar o README e os arquivos de configuração.
+{
+  "name": "site-confeitaria-regianecanuto",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
