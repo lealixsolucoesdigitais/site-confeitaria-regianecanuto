@@ -24,7 +24,7 @@ Em `js/main.js`, `WHATSAPP_NUMERO` já está com o número do Linktree dela (551
 ## A confirmar com a cliente
 Informações tiradas de matérias da imprensa local, confirmar antes de publicar:
 - Início em 2013, depois de 15 anos como designer de interiores
-- 4 lojas no ABC: Assunção (Rua Nilo Peçanha, 125), Centro (R. Dr. Fláquer, 565), Terra Nova II e Santo André (Vila Curuçá); faltam os endereços completos das duas últimas
+- 4 lojas no ABC: Assunção (Rua Nilo Peçanha, 125), Centro (R. Dr. Fláquer, 565), Terra Nova II (Rua José D’Angelo, 360) e Santo André (Avenida Itamarati, Vila Curuçá); falta o número da loja de Santo André, e o 360 da Terra Nova veio de um guia online, a confirmar
 - Instagram @regianecanutoconfeitaria
 - Fotos dos produtos tiradas de prints do Instagram dela (recortadas para tirar o contador e o ícone de som); nomes e descrições provisórios, a não ser o Matilda Tone, que aparece na etiqueta do produto
 
