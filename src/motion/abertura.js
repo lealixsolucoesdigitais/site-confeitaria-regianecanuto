@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 import { desenhaMarca, letrasMarca } from '../three/marca.js';
 import { curva } from './letras.js';
 
-const CORES = ['#e8263d', '#ffc21f', '#7fc241', '#5b2a86', '#6b3a23'];
+const CORES = ['#c8203a', '#f7d9a8', '#f08a24', '#7a1f3d', '#4a2418'];
 
 export function abertura({ el, marca, reduzido }) {
   const ctx = el.getContext('2d');

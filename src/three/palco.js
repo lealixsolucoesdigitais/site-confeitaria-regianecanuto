@@ -72,8 +72,8 @@ export async function criaPalco({ canvas, marca, sabores, frase, secoes }) {
     const img = await carregaArte(arteDe(s));
     if (rotulos[i]) return;
     artes[i] = textura(img, renderer, { repete: true });
-    rotulos[i] = textura(desenhaRotulo(img, { sabor: s.nome }), renderer, { repete: true });
-    tampas[i] = textura(desenhaTampa({ nome: marca, sabor: s.nome }), renderer);
+    rotulos[i] = textura(desenhaRotulo(img, { sabor: s.rotulo || s.nome }), renderer, { repete: true });
+    tampas[i] = textura(desenhaTampa({ nome: marca, sabor: s.rotulo || s.nome }), renderer);
     // sobe para a GPU agora (num respiro), e não no primeiro quadro em que o sabor aparece, no meio da rolagem
     [artes[i], rotulos[i], tampas[i]].forEach((tx) => renderer.initTexture(tx));
   }
@@ -91,7 +91,7 @@ export async function criaPalco({ canvas, marca, sabores, frase, secoes }) {
   const fita = uniformesFita();
   fita.uRotulo.value = rotulos[0];
   fita.uArte.value = artes[0];
-  const faixa = desenhaFaixa({ frase, tampa: desenhaTampa({ nome: marca, sabor: sabores[0].nome }) });
+  const faixa = desenhaFaixa({ frase, tampa: desenhaTampa({ nome: marca, sabor: sabores[0].rotulo || sabores[0].nome }) });
   fita.uFaixa.value = textura(faixa.canvas, renderer, { repete: true, premultiplica: true });
   const pxPorCm = faixa.altura / (2 * FAIXA_MEIA * ALT);
   const margemV = faixa.margem / pxPorCm / ALT;

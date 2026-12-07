@@ -7,6 +7,7 @@ import { rolaPara } from './smooth.js';
 
 export function sabores({ el, lista, lenis, palco, reduzido }) {
   const nome = el.querySelector('.sabores__nome');
+  const artigo = el.querySelector('.sabores__o');
   const desc = el.querySelector('.sabores__desc');
   const botoes = [...el.querySelectorAll('.seletor__pote')];
   const fotos = [...el.querySelectorAll('.adesivo')];
@@ -22,7 +23,7 @@ export function sabores({ el, lista, lenis, palco, reduzido }) {
     atual = i;
     botoes.forEach((b, k) => { b.classList.toggle('is-ativo', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     palco?.trocaSabor(i);
-    if (reduzido) { fundo(i); letra(i); nome.textContent = s.nome; desc.textContent = s.desc; return; }
+    if (reduzido) { fundo(i); letra(i); nome.textContent = s.nome; artigo.textContent = s.artigo || ''; desc.textContent = s.desc; return; }
     // a cor nova se abre em círculo a partir do pote; no fim ela vira o fundo da seção inteira
     gsap.killTweensOf(tinta);
     if (emCurso !== null) fundo(emCurso); // a tinta que estava abrindo vira fundo antes da próxima
@@ -41,6 +42,7 @@ export function sabores({ el, lista, lenis, palco, reduzido }) {
     }).then(() => {
       if (vez !== vezNome) return;
       nome.textContent = s.nome;
+      artigo.textContent = s.artigo || '';
       letra(i);
       animaLetras(quebraLetras(nome), {
         de: () => ({ y: 70, r: gsap.utils.random(-16, 16), s: 0.7, a: 0 }),

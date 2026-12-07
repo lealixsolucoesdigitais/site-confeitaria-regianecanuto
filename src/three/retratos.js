@@ -74,9 +74,9 @@ export async function criaRetratos({ marca, frase }) {
     const fita = uniformesFita();
     const texturas = [];
     const tx = (c, o) => { const t = textura(c, renderer, o); texturas.push(t); return t; };
-    fita.uRotulo.value = tx(desenhaRotulo(arte, { sabor: sabor.nome }), { repete: true });
+    fita.uRotulo.value = tx(desenhaRotulo(arte, { sabor: sabor.rotulo || sabor.nome }), { repete: true });
     fita.uArte.value = tx(arte, { repete: true });
-    const tampa = desenhaTampa({ nome: marca, sabor: sabor.nome });
+    const tampa = desenhaTampa({ nome: marca, sabor: sabor.rotulo || sabor.nome });
     fita.uFaixa.value = tx(desenhaFaixa({ frase, tampa }).canvas, { repete: true, premultiplica: true });
     const pote = criaPote({ fita, tampa: tx(tampa) });
     raiz.add(pote);

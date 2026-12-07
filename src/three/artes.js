@@ -26,7 +26,7 @@ function texto(ctx, { t, x, y, px, peso = 800, cor, alinha = 'center', base = 'm
   ctx.restore();
 }
 
-/** rótulo: a arte inteira + selo creme com o sabor no meio (a frente do pote) */
+/** rótulo: o doce visto pelo copo + o adesivo redondo RC e o nome do doce (a frente do copo) */
 export function desenhaRotulo(arte, { sabor, linha = EMBALAGEM.linhaRotulo, cor = COR.choco }) {
   const c = document.createElement('canvas');
   c.width = 1536;
@@ -34,23 +34,47 @@ export function desenhaRotulo(arte, { sabor, linha = EMBALAGEM.linhaRotulo, cor 
   const ctx = c.getContext('2d');
   ctx.drawImage(arte, 0, 0, c.width, c.height);
   if (sabor) {
-    const w = 640, h = 300, x = (c.width - w) / 2, y = 380;
+    const cx = c.width / 2;
+    // o adesivo: o copo estica a textura na horizontal, então o círculo é desenhado mais estreito
+    ctx.save();
+    ctx.translate(cx, 330);
+    ctx.scale(0.62, 1);
+    ctx.shadowColor = 'rgba(0,0,0,.22)';
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = COR.choco;
+    ctx.beginPath();
+    ctx.arc(0, 0, 200, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = COR.rosa;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(0, 0, 176, 0, Math.PI * 2);
+    ctx.stroke();
+    texto(ctx, { t: 'RC', x: 0, y: -8, px: 190, cor: COR.creme });
+    texto(ctx, { t: 'CONFEITARIA', x: 0, y: 108, px: 36, peso: 700, cor: COR.rosa, espaco: 4 });
+    ctx.restore();
+    // o nome do doce numa tarja creme embaixo do adesivo, com o corpo ajustado à largura
+    const w = 760, h = 230, x = cx - w / 2, y = 600;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.18)';
-    ctx.shadowOffsetY = 10;
+    ctx.shadowOffsetY = 8;
     ctx.fillStyle = COR.creme;
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 150);
+    ctx.roundRect(x, y, w, h, 115);
     ctx.fill();
     ctx.restore();
-    texto(ctx, { t: sabor, x: c.width / 2, y: y + 135, px: 170, cor });
-    texto(ctx, { t: linha.toUpperCase(), x: c.width / 2, y: y + 238, px: 30, peso: 700, cor, espaco: 2 });
+    ctx.font = `800 100px ${FONTE}`;
+    ctx.fontStretch = 'condensed';
+    const px = Math.min(120, Math.floor((100 * (w - 110)) / ctx.measureText(sabor).width));
+    texto(ctx, { t: sabor, x: cx, y: y + 95, px, cor });
+    texto(ctx, { t: linha.toUpperCase(), x: cx, y: y + 178, px: 30, peso: 700, cor, espaco: 3 });
   }
   return c;
 }
 
-/** tampa: disco de chocolate com o texto em volta e o logo no meio */
-export function desenhaTampa({ nome, sabor, cor = EMBALAGEM.corTampa, letra = COR.creme, selo = COR.rosa }) {
+/** tampa: disco de plástico claro com o texto em volta e o logo no meio */
+export function desenhaTampa({ nome, sabor, cor = EMBALAGEM.corTampa, letra = COR.choco, selo = COR.rosa }) {
   const c = document.createElement('canvas');
   c.width = c.height = 1024;
   const ctx = c.getContext('2d');
@@ -84,7 +108,7 @@ export function desenhaTampa({ nome, sabor, cor = EMBALAGEM.corTampa, letra = CO
     ang += a;
   }
   ctx.restore();
-  desenhaMarca(ctx, { nome, cx: m, cy: m - 10, px: 190, larguraMax: 600, recheio: selo, contorno: COR.creme });
+  desenhaMarca(ctx, { nome, cx: m, cy: m - 10, px: 190, larguraMax: 600, recheio: COR.choco, contorno: selo });
   return c;
 }
 

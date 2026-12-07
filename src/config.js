@@ -1,33 +1,34 @@
 // Tudo o que muda de uma marca para outra fica aqui: trocar o nome muda o logo, a tampa e a faixa.
 export const MARCA = 'regiane';
 
-// Doces de pote da Regiane Canuto Confeitaria. ATENÇÃO: sabores e textos provisórios, a confirmar com a cliente;
-// as artes dos rótulos ainda são as da template (os ids ficam iguais para não quebrar os arquivos).
-// cor: fundo da seção do sabor; titulo: o nome gigante, tom sobre tom; tinta: o texto pequeno sobre o fundo
+// Os doces da Regiane Canuto Confeitaria (dos posts do Instagram). ATENÇÃO: descrições provisórias, a confirmar
+// com a cliente. Os ids ficam os da template para não quebrar os arquivos (rotulo-<id>.webp, pote-<id>.webp).
+// artigo: a linha pequena em cima ("O BOLO"); nome: o nome gigante (até 10 letras); rotulo: o nome inteiro, no copo
+// cor: fundo da seção; titulo: o nome gigante, tom sobre tom; tinta: o texto pequeno sobre o fundo
 export const SABORES = [
-  { id: 'chocolate', nome: 'BRIGADEIRO', cor: '#6b3a23', titulo: '#a8673f', tinta: '#fff3ec', arte: '/img/rotulo-chocolate.webp',
-    desc: 'Brigadeiro cremoso de colher, em camadas com massa de chocolate até a borda do pote.' },
-  { id: 'morango', nome: 'MORANGO', cor: '#e8263d', titulo: '#ff8d9c', tinta: '#fff3ec', arte: '/img/rotulo-morango.webp',
-    desc: 'Creme de leite Ninho com morango fresco, intercalado com massa fofinha.' },
-  { id: 'pistache', nome: 'PISTACHE', cor: '#7fc241', titulo: '#c8ee5c', tinta: '#5c1424', arte: '/img/rotulo-pistache.webp',
-    desc: 'Creme de pistache com massa amanteigada e pedacinhos crocantes por cima.' },
-  { id: 'maracuja', nome: 'MARACUJÁ', cor: '#ffc21f', titulo: '#ff8a1a', tinta: '#5c1424', arte: '/img/rotulo-maracuja.webp',
-    desc: 'Mousse de maracujá azedinha na medida, com a calda e as sementes por cima.' },
-  { id: 'acai', nome: 'AMORA', cor: '#5b2a86', titulo: '#9a5fd0', tinta: '#fff3ec', arte: '/img/rotulo-acai.webp',
-    desc: 'Creme de baunilha com geleia de amora e frutas vermelhas, pra quem gosta de um azedinho.' },
+  { id: 'chocolate', artigo: 'O BOLO', nome: 'MATILDA', rotulo: 'MATILDA CAKE', cor: '#4a2418', titulo: '#8a4a32', tinta: '#fff3ec', arte: '/img/rotulo-chocolate.webp',
+    desc: 'Bolo de chocolate molhadinho, em camadas, coberto de ganache que escorre pela fatia.' },
+  { id: 'morango', artigo: 'O', nome: 'BOMBOM', rotulo: 'BOMBOM DE MORANGO', cor: '#c8203a', titulo: '#f06a7e', tinta: '#fff3ec', arte: '/img/rotulo-morango.webp',
+    desc: 'Morango inteiro envolvido em brigadeiro branco, cortado ao meio pra mostrar o recheio.' },
+  { id: 'pistache', artigo: 'A TAÇA DE', nome: 'MORANGO', rotulo: 'TAÇA DE MORANGO', cor: '#f7d9a8', titulo: '#e8a05a', tinta: '#5c1424', arte: '/img/rotulo-pistache.webp',
+    desc: 'Camadas de creme, morango fresco e chantilly, servida na taça.' },
+  { id: 'maracuja', artigo: 'O', nome: 'CHEESECAKE', rotulo: 'CHEESECAKE', cor: '#7a1f3d', titulo: '#b8456a', tinta: '#fff3ec', arte: '/img/rotulo-maracuja.webp',
+    desc: 'Base crocante, creme de cheesecake e calda de frutas vermelhas por cima.' },
+  { id: 'acai', artigo: 'O BOLO DE', nome: 'CENOURA', rotulo: 'BOLO DE CENOURA', cor: '#f08a24', titulo: '#ffb45c', tinta: '#5c1424', arte: '/img/rotulo-acai.webp',
+    desc: 'Bolo de cenoura fofinho com cobertura generosa de chocolate e granulado.' },
 ];
 
 // a frase que o rótulo vira quando descola do pote
 export const FRASE_FAIXA = 'QUANDO A VIDA AMARGA, A GENTE ADOÇA';
 
-// A embalagem em 3D, em cm: um pote de doce de 250 ml (corpo em tronco de cone + tampa com saia).
+// A embalagem em 3D, em cm: o copo transparente da Regiane (o doce aparece pelas laterais) com o adesivo RC na frente.
 export const EMBALAGEM = {
-  rTopo: 4.4, // raio da boca
-  rBase: 3.7, // raio do fundo
-  altura: 7.2, // altura do corpo
-  saia: 0.8, // quanto a saia da tampa desce pelo corpo (o rótulo acaba embaixo dela)
-  corTampa: '#5c1424',
-  corFundo: '#f6e3dc',
-  linhaRotulo: 'doce de pote · confeitaria', // embaixo do nome do sabor, no selo do rótulo
-  voltaTampa: ['CONFEITARIA GOURMET', 'DESDE 2013'], // o texto em volta da tampa, com o sabor entre os dois
+  rTopo: 4.5, // raio da boca
+  rBase: 3.4, // raio do fundo
+  altura: 9.6, // altura do corpo
+  saia: 0.35, // quanto a borda da tampa desce pelo copo
+  corTampa: '#f6eeea', // tampa de plástico clara
+  corFundo: '#e9dcd6',
+  linhaRotulo: 'confeitaria gourmet', // embaixo do nome do doce, no adesivo
+  voltaTampa: ['REGIANE CANUTO', 'CONFEITARIA'], // o texto em volta da tampa, com o doce entre os dois
 };
