@@ -4,7 +4,7 @@
 .stage { position: relative; height: 100vh; height: 100lvh; overflow: hidden; isolation: isolate; background: var(--farinha); }
 .stage__bg { position: absolute; inset: 0; z-index: 0; background: var(--farinha) url('/img/grao.webp') 0 0 / 300px; background-blend-mode: soft-light; }
 /* quando o rodapé sobe, o palco fica um tico na sombra dele */
-.stage__dim { position: absolute; inset: 0; z-index: 9; background: #1b0f07; opacity: 0; pointer-events: none; }
+.stage__dim { position: absolute; inset: 0; z-index: 9; background: #220d12; opacity: 0; pointer-events: none; }
 
 /* palavras gigantes: posição e corpo vêm do layout.js (words.place) */
 .word, .name, .massa__num, .rodape__word {
@@ -26,7 +26,7 @@
 .win__layer--forno::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, transparent calc(var(--lit) * 120% - 20%), var(--brasa) calc(var(--lit) * 120% + 10%)); }
 .win__layer--massa, .win__layer--kraft { visibility: hidden; }
 /* a macro tem o molho à esquerda: uma sombra quente abre espaço para o "48 h" sem esconder os alvéolos */
-.win__layer--massa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 11, 8, .93) 0%, rgba(18, 11, 8, .84) 28%, rgba(18, 11, 8, .42) 46%, rgba(18, 11, 8, 0) 60%); }
+.win__layer--massa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28, 11, 15, .93) 0%, rgba(28, 11, 15, .84) 28%, rgba(28, 11, 15, .42) 46%, rgba(28, 11, 15, 0) 60%); }
 .win__layer--kraft { background: var(--kraft) url('/img/kraft.webp') center / max(1520px, 100vw) auto; }
 .win__layer--caixa { opacity: 0; }
 .win__lip { position: absolute; pointer-events: none; background: radial-gradient(120% 92% at 50% 100%, transparent 58%, rgba(8, 4, 2, .62) 100%); }
@@ -81,5 +81,5 @@
 
 @media (max-width: 759px), (max-aspect-ratio: 4/5) {
   .win__layer--massa img { object-position: 62% 0%; }
-  .win__layer--massa::after { background: linear-gradient(180deg, rgba(18, 11, 8, .9) 0%, rgba(18, 11, 8, .62) 30%, rgba(18, 11, 8, 0) 52%); }
+  .win__layer--massa::after { background: linear-gradient(180deg, rgba(28, 11, 15, .9) 0%, rgba(28, 11, 15, .62) 30%, rgba(28, 11, 15, 0) 52%); }
 }

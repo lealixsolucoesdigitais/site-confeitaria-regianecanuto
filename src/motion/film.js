@@ -27,7 +27,7 @@ const lerpPose = (a, b, t) => ({
   tilt: lerp(a.tilt || 0, b.tilt || 0, t), fire: lerp(a.fire || 0, b.fire || 0, t),
 });
 // o fundo assa: farinha → casca dourada → brasa → preto do forno (nunca passa por cinza)
-const BAKE = [[240, 232, 219], [214, 158, 96], [104, 44, 16], [18, 11, 8]];
+const BAKE = [[248, 235, 229], [232, 178, 168], [110, 30, 48], [28, 11, 15]];
 const bake = (t) => {
   const x = Math.min(0.9999, Math.max(0, t)) * (BAKE.length - 1), i = Math.floor(x), f = x - i;
   return BAKE[i].map((v, k) => Math.round(v + (BAKE[i + 1][k] - v) * f));

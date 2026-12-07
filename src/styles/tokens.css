@@ -1,13 +1,14 @@
 :root {
   /* cor */
-  --farinha: #f0e8db;
-  --farinha-2: #e5dbca;
-  --vermelho: #d4153b;
-  --tinta: #15110e;
-  --tinta-2: #5d5247;
-  --brasa: #120b08;
-  --creme: #f6efe3;
-  --creme-2: #bcae9c;
+  --farinha: #f8ebe5;
+  --farinha-2: #f2d9d0;
+  --vermelho: #6e1a2c;
+  --rose: #f2b6ac; /* o rosé da etiqueta, para o destaque sobre o escuro (forno e 2013) */
+  --tinta: #2a1418;
+  --tinta-2: #6b5257;
+  --brasa: #1c0b0f;
+  --creme: #faefe9;
+  --creme-2: #cdb3ae;
   --kraft: #ca9f76;
   --kraft-tinta: #3a2414;
 
@@ -35,5 +36,5 @@
   --t-in: .6s;    /* o vermelho sobe */
   --t-out: .32s;  /* o vermelho desce */
   --t-press: .12s;
-  --vermelho-press: #a80f2d; /* a tinta apertada */
+  --vermelho-press: #4f1220; /* a tinta apertada */
 }
