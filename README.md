@@ -16,9 +16,9 @@ npm run build    # gera dist/ para subir na Vercel, Netlify, Hostinger etc.
 | `torta-limao.webp` | a torta que atravessa o site e o 1º sabor | **provisória** (foto ilustrativa, não é produto dela) |
 | `torta-sabor2.webp`, `torta-sabor3.webp` | 2º e 3º sabores do cardápio | **provisória** (cópia da torta de limão) |
 | `torta-mesa.webp` | card "2013" | **provisória** (mesma foto) |
-| `forno.webp` | cena "4 lojas no ABC" | da template (forno a lenha) |
-| `caixa-base.webp`, `kraft.webp` | caixa e card de encomenda | da template (kraft, serve) |
-| `gravura.webp` | rodapé | da template (trigo e tomates) — trocar por uma paisagem do ABC ou ilustração doce |
+| `vitrine.webp` | cena "4 lojas no ABC" | vitrine iluminada feita por código (pode virar foto real de uma loja) |
+| `caixa-base.webp`, `kraft.webp` | caixa e card de encomenda | caixa recolorida em rosé (cor da etiqueta) |
+| `gravura.webp` | rodapé | morros em traço vinho, feitos por código |
 
 As tortas precisam ser **fotos de cima, torta inteira, mesma luz e enquadramento**, recortadas em círculo: 1400×1400 px, fundo transparente, borda ocupando 92% do quadrado.
 

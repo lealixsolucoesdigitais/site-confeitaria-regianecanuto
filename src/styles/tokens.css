@@ -9,8 +9,8 @@
   --brasa: #1c0b0f;
   --creme: #faefe9;
   --creme-2: #cdb3ae;
-  --kraft: #ca9f76;
-  --kraft-tinta: #3a2414;
+  --kraft: #f3cdc4; /* papel rosé da caixa (cor da etiqueta) */
+  --kraft-tinta: #4a1424;
 
   /* tipo */
   --f-display: 'Clash Display', 'Helvetica Neue', Arial, sans-serif;
