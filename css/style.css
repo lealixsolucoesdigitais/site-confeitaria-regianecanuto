@@ -332,3 +332,108 @@ p { margin: 0 0 1em; }
 /* Ajustes finos */
 .hero__fotos .foto--grande.sem-imagem::after { left: auto; right: 12px; bottom: auto; top: 50%; }
 @media (max-width: 560px) { .selo { font-size: .74rem; letter-spacing: .03em; } }
+
+/* =========================================================
+   Animações (só com html.anima: quem pediu menos movimento vê o site parado)
+   ========================================================= */
+:root { --sai: cubic-bezier(.16, 1, .3, 1); --cortina: cubic-bezier(.77, 0, .18, 1); }
+
+/* abertura: selo carimbando + cortina vinho subindo */
+.abrindo, .abrindo body { overflow: hidden; }
+.abertura {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  background: var(--cacau); color: var(--creme);
+  clip-path: inset(0 0 0 0); transition: clip-path 1s var(--cortina);
+}
+.abertura.sai { clip-path: inset(0 0 100% 0); }
+.abertura__miolo { display: flex; flex-direction: column; align-items: center; transition: transform 1s var(--cortina), opacity .6s ease; }
+.abertura.sai .abertura__miolo { transform: translateY(-60px); opacity: 0; }
+.abertura__selo { width: 128px; height: 128px; color: var(--rose); --selo-letra: var(--cacau); animation: carimbo .8s cubic-bezier(.2, 1.5, .4, 1) both; }
+.abertura__nome { font-family: var(--serif); font-size: 2rem; font-weight: 600; margin-top: 18px; animation: subir .8s var(--sai) .35s both; }
+.abertura__sub { font-size: .72rem; letter-spacing: .4em; text-transform: uppercase; color: var(--rose); margin-top: 6px; animation: subir .8s var(--sai) .5s both; }
+@keyframes carimbo { from { transform: scale(2.2) rotate(-30deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; } }
+@keyframes subir { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* topo: título palavra por palavra, depois o resto */
+.anima .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.anima .palavra > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--sai); transition-delay: calc(var(--i) * 70ms + .1s); }
+.anima .palavra em { display: inline-block; }
+.anima.pronto .palavra > span { transform: none; }
+.anima .hero .selo, .anima .hero__lead, .anima .hero__acoes { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform 1s var(--sai); }
+.anima .hero .selo { transition-delay: 0s; }
+.anima .hero__lead { transition-delay: .75s; }
+.anima .hero__acoes { transition-delay: .9s; }
+.anima.pronto .hero .selo, .anima.pronto .hero__lead, .anima.pronto .hero__acoes { opacity: 1; transform: none; }
+
+/* fotos do topo: abrem de baixo para cima, com a imagem assentando */
+.anima .hero__fotos .foto { clip-path: inset(100% 0 0 0 round 200px 200px var(--raio) var(--raio)); transition: clip-path 1.4s var(--cortina) .25s; }
+.anima .hero__fotos .foto--pequena { clip-path: inset(100% 0 0 0 round var(--raio)); transition-delay: .6s; }
+.anima.pronto .hero__fotos .foto--grande { clip-path: inset(0 0 0 0 round 200px 200px var(--raio) var(--raio)); }
+.anima.pronto .hero__fotos .foto--pequena { clip-path: inset(0 0 0 0 round var(--raio)); }
+.anima .hero__fotos .foto--grande img { scale: 1.25; transition: scale 1.8s var(--sai) .25s; }
+.anima.pronto .hero__fotos .foto--grande img { scale: 1.08; }
+.anima .hero__badge { opacity: 0; transform: scale(.3) rotate(-60deg); transition: opacity .5s ease 1.2s, transform 1s cubic-bezier(.2, 1.5, .4, 1) 1.2s; animation: none; }
+.anima.pronto .hero__badge { opacity: 1; transform: none; }
+.anima .hero__badge-fundo { animation: girar 30s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* revelar ao rolar: mais suave e em sequência */
+.anima .revelar { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform 1.1s var(--sai); transition-delay: var(--atraso, 0s); }
+.anima .revelar.visivel { opacity: 1; transform: none; }
+.anima .revelar-filhos > * { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform 1s var(--sai); }
+.anima .revelar-filhos > *:nth-child(2) { transition-delay: .1s; }
+.anima .revelar-filhos > *:nth-child(3) { transition-delay: .2s; }
+.anima .revelar-filhos > *:nth-child(4) { transition-delay: .3s; }
+.anima .revelar-filhos > *:nth-child(5) { transition-delay: .4s; }
+.anima .revelar-filhos.visivel > * { opacity: 1; transform: none; }
+.anima .revelar-filhos.revelar { opacity: 1; transform: none; }
+
+/* sobretítulo: tracinhos que se desenham dos lados */
+.anima .secao__cabeca .sobretitulo { display: inline-flex; align-items: center; gap: 12px; }
+.anima .secao__cabeca .sobretitulo::before, .anima .secao__cabeca .sobretitulo::after {
+  content: ""; width: 28px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .9s var(--sai) .3s;
+}
+.anima .secao__cabeca .sobretitulo::before { transform-origin: right; }
+.anima .secao__cabeca .sobretitulo::after { transform-origin: left; }
+.anima .secao__cabeca.visivel .sobretitulo::before, .anima .secao__cabeca.visivel .sobretitulo::after { transform: scaleX(1); }
+
+/* fotos dos cards: entram com zoom saindo */
+.anima .produto .foto img { scale: 1.18; transition: scale 1.6s var(--sai), transform .6s ease; transition-delay: var(--atraso, 0s); }
+.anima .produto.visivel .foto img { scale: 1; }
+
+/* foto da história: abre como cortina */
+.anima .foto--retrato { clip-path: inset(0 0 100% 0 round var(--raio) var(--raio) 220px var(--raio)); transition: clip-path 1.4s var(--cortina), opacity .1s; }
+.anima .foto--retrato.visivel { clip-path: inset(0 0 0 0 round var(--raio) var(--raio) 220px var(--raio)); }
+.anima .foto--retrato.revelar { opacity: 1; transform: none; }
+.anima .foto--retrato img { scale: 1.12; will-change: translate; }
+
+/* cards com leve inclinação 3D seguindo o mouse */
+.anima .produto, .anima .loja { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; }
+.anima .produto.entrou, .anima .loja.entrou {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--sai), box-shadow .35s ease, border-color .3s;
+}
+.anima .produto.entrou:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px); }
+
+/* botões: brilho que atravessa + puxão magnético */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s var(--sai);
+}
+.btn:hover::after { transform: translateX(120%); }
+.anima .btn, .anima .whats-flutuante { --mx: 0px; --my: 0px; translate: var(--mx) var(--my); transition: transform .25s ease, background .25s ease, color .25s ease, translate .3s var(--sai); }
+
+/* cabeçalho some ao descer e volta ao subir */
+.topo { transition: box-shadow .3s ease, transform .45s var(--sai); }
+.topo.escondido { transform: translateY(-100%); }
+
+/* faixa movida por JS (anda sozinha e acelera com a rolagem) */
+.faixa__trilho--js { animation: none; will-change: transform; }
+
+/* WhatsApp flutuante: entra depois do topo e "respira" de vez em quando */
+.anima .whats-flutuante { opacity: 0; transform: translateY(30px) scale(.8); transition: opacity .6s ease 1.6s, transform .8s cubic-bezier(.2, 1.5, .4, 1) 1.6s, translate .3s var(--sai); }
+.anima.pronto .whats-flutuante { opacity: 1; transform: none; animation: chamar 6s ease-in-out 4s infinite; }
+@keyframes chamar { 0%, 88%, 100% { box-shadow: 0 12px 30px -10px rgba(0,0,0,.45), 0 0 0 0 rgba(37, 211, 102, .5); } 94% { box-shadow: 0 12px 30px -10px rgba(0,0,0,.45), 0 0 0 14px rgba(37, 211, 102, 0); } }
+.anima.pronto .whats-flutuante:hover { transform: scale(1.05); }

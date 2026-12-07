@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // animações só para quem não pediu "reduzir movimento"
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
+  </script>
 </head>
 <body>
 
@@ -50,7 +54,7 @@
     <!-- ===== Hero ===== -->
     <section class="hero" id="inicio">
       <div class="container hero__grid">
-        <div class="hero__texto revelar">
+        <div class="hero__texto">
           <p class="selo">Confeitaria gourmet no Grande ABC · desde 2013</p>
           <h1>Doces feitos à mão para os momentos que <em>merecem</em> ser lembrados.</h1>
           <p class="hero__lead">Bolos, tortas, pavês e doces preparados todos os dias com ingredientes selecionados. Passe numa das nossas lojas, peça no delivery ou encomende para a sua festa.</p>
@@ -59,7 +63,7 @@
             <a href="#cardapio" class="btn btn--contorno">Ver o cardápio</a>
           </div>
         </div>
-        <div class="hero__fotos revelar">
+        <div class="hero__fotos">
           <figure class="foto foto--grande" data-rotulo="Foto: bolo de destaque">
             <img src="assets/img/hero-bolo.jpg" alt="Fatia de torta de chocolate com wafer da Regiane Canuto Confeitaria" loading="eager" width="900" height="1055">
           </figure>
@@ -165,8 +169,8 @@
           <p>Com estudo, cursos e muito trabalho, o que nasceu na cozinha de casa virou loja, e depois uma rede de confeitarias no ABC Paulista. O cuidado com cada detalhe, herdado do design, continua o mesmo.</p>
           <ul class="numeros">
             <li><strong>2013</strong><span>o primeiro doce vendido</span></li>
-            <li><strong>4</strong><span>lojas no ABC</span></li>
-            <li><strong>261 mil</strong><span>seguidores no Instagram</span></li>
+            <li><strong data-conta="4">4</strong><span>lojas no ABC</span></li>
+            <li><strong data-conta="261" data-sufixo=" mil">261 mil</strong><span>seguidores no Instagram</span></li>
           </ul>
         </div>
       </div>
@@ -320,5 +324,6 @@
   </a>
 
   <script src="js/main.js"></script>
+  <script src="js/animacoes.js"></script>
 </body>
 </html>
