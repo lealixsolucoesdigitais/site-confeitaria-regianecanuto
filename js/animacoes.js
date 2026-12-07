@@ -24,9 +24,9 @@
     setTimeout(() => {
       abertura.classList.add("sai");
       raiz.classList.remove("abrindo");
-      setTimeout(comecaHero, 350);
-      setTimeout(() => abertura.remove(), 1500);
-    }, 1700);
+      setTimeout(comecaHero, 250);
+      setTimeout(() => abertura.remove(), 1100);
+    }, 1350);
   }
 
   // ---------- 2. Título do topo: cada palavra sobe de dentro de uma máscara ----------
