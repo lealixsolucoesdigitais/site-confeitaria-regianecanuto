@@ -25,7 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: #4a0f1c; /* mesma cor do rodapé: o "puxão" no fim da página não mostra outra cor */ }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -364,7 +364,7 @@ p { margin: 0 0 1em; }
 :root { --sai: cubic-bezier(.22, 1, .36, 1); --cortina: cubic-bezier(.65, 0, .35, 1); --suave: cubic-bezier(.4, 0, .2, 1); }
 
 /* abertura: selo carimbando + cortina vinho subindo */
-.abrindo, .abrindo body { overflow: hidden; }
+/* a abertura não trava a rolagem (overflow: hidden no html/body atrapalha o arrastar para atualizar no celular) */
 .abertura {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
   background: var(--cacau); color: var(--creme);

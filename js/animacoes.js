@@ -20,10 +20,8 @@
       '<div class="abertura__miolo"><svg class="abertura__selo"><use href="#selo-rc"/></svg>' +
       '<span class="abertura__nome">Regiane Canuto</span><span class="abertura__sub">confeitaria</span></div>';
     document.body.appendChild(abertura);
-    raiz.classList.add("abrindo");
     setTimeout(() => {
       abertura.classList.add("sai");
-      raiz.classList.remove("abrindo");
       setTimeout(comecaHero, 250);
       setTimeout(() => abertura.remove(), 1100);
     }, 1350);
